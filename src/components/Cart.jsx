@@ -2,9 +2,13 @@ function Cart({ cart }) {
   return (
     <div>
       <h2>Cart</h2>
-      {cart.map((item, index) => (
-        <p key={index}>{item.name} is in your cart.</p>
-      ))}
+      {cart.length === 0 ? (
+        <p>Your cart is empty.</p>
+      ) : (
+        cart.map((item, index) => (
+          <p key={index}>{item.name}</p>
+        ))
+      )}
     </div>
   );
 }

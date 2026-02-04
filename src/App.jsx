@@ -4,13 +4,14 @@ import DarkModeToggle from "./components/DarkModeToggle";
 import Cart from "./components/Cart";
 
 function App() {
+  // Using hooks as intended to manage state
   const [darkMode, setDarkMode] = useState(false);
   const [cart, setCart] = useState([]);
-  const [category, setCategory] = useState("All"); 
+  const [category, setCategory] = useState("All");
 
-  function addToCart(product) {
-    setCart([...cart, product]);
-  }
+  const addToCart = (product) => {
+    setCart((prevCart) => [...prevCart, product]);
+  };
 
   return (
     <div className={darkMode ? "dark" : "light"}>
@@ -24,7 +25,7 @@ function App() {
 
       <Cart cart={cart} />
     </div>
-  );                            //struggling to impliment dark mode toggle
+  );
 }
 
 export default App;

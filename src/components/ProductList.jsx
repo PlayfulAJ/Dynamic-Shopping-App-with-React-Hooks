@@ -16,16 +16,19 @@ function ProductList({ category, setCategory, onAddToCart }) {
         <option value="Meat">Meat</option>
       </select>
 
-      {filteredProducts.map((product) => (
-        <ProductCard
-          key={product.id}
-          product={product}
-          onAddToCart={onAddToCart}
-        />
-      ))}
+      {filteredProducts.length === 0 ? (
+        <p>No products available.</p>
+      ) : (
+        filteredProducts.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            onAddToCart={onAddToCart}
+          />
+        ))
+      )}
     </div>
   );
 }
 
 export default ProductList;
-
